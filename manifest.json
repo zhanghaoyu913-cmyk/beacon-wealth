@@ -1,0 +1,24 @@
+{
+  "name": "灯塔 · Beacon",
+  "short_name": "灯塔",
+  "description": "灯塔 · Beacon — 长坡复利与个人财富引擎：离线记账、微信支付宝账单导入、动态桑基图、蒙特卡洛财富灯塔与宽基词典",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F4F7FB",
+  "theme_color": "#1E3A5F",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
