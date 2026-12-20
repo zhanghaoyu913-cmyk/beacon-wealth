@@ -1,4 +1,4 @@
-const CACHE_NAME = "beacon-offline-pwa-v2";
+const CACHE_NAME = "beacon-offline-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -21,20 +21,18 @@ self.addEventListener("activate", (event) => {
   );
 });
 
+// Network-first with offline cache fallback: always gets latest updates when online, instant offline open when no network
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
-        .then((resp) => {
-          if (resp && resp.status === 200 && resp.type === "basic") {
-            const clone = resp.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
-          }
-          return resp;
-        })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
+    fetch(event.request)
+      .then((resp) => {
+        if (resp && resp.status === 200 && resp.type === "basic") {
+          const clone = resp.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
+        }
+        return resp;
+      })
+      .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
   );
 });

@@ -1054,10 +1054,13 @@ html, body {
           <div class="card">
             <div class="card-head">
               <div>
-                <h3>家庭成员账号与权限</h3>
-                <p class="muted-sm">每个家庭成员拥有独立密码，隐私资产默认互相隔离</p>
+                <h3>账号与安全</h3>
+                <p class="muted-sm">修改登录密码、退出当前账号，或未来按需添加家庭成员</p>
               </div>
-              <button id="btn-open-add-member" class="btn btn-primary btn-sm">+ 添加家人账号</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap">
+                <button id="btn-logout-mobile" type="button" class="btn btn-secondary btn-sm">退出登录</button>
+                <button id="btn-open-add-member" class="btn btn-primary btn-sm">+ 添加家人账号</button>
+              </div>
             </div>
             <div id="members-list" class="members-list"></div>
 
@@ -3833,14 +3836,18 @@ html, body {
       }
     });
 
-    // Logout
-    $("btn-logout").addEventListener("click", async () => {
+    // Logout (both desktop sidebar and mobile/tab button)
+    const doLogout = async () => {
       await api("/api/auth/logout", { method: "POST" });
       STATE.member = null;
       const me = await api("/api/auth/me");
       showLoginView(me.available_accounts || [], Boolean(me.hide_accounts));
       toast("已安全退出");
-    });
+    };
+    $("btn-logout").addEventListener("click", doLogout);
+    if ($("btn-logout-mobile")) {
+      $("btn-logout-mobile").addEventListener("click", doLogout);
+    }
 
     // Nav switching (desktop + mobile)
     document.querySelectorAll(".nav-item, .m-nav-item").forEach((btn) => {
