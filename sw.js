@@ -1,4 +1,4 @@
-const CACHE_NAME = "fwos-offline-pwa-v1";
+const CACHE_NAME = "beacon-offline-pwa-v2";
 const ASSETS = [
   "./",
   "./index.html",
