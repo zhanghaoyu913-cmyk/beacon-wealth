@@ -176,8 +176,21 @@ html, body {
 
 .inline-error { background: var(--coral-soft); color: var(--coral); border: 1px solid #F3CFC9; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; }
 .inline-success { background: var(--matcha-soft); color: var(--matcha); border: 1px solid #C5DFCD; padding: 9px 12px; border-radius: 10px; font-size: 12.5px; }
-.login-hint { margin-top: 16px; text-align: center; font-size: 12px; color: var(--muted); }
-.login-hint code { background: var(--surface-alt); padding: 2px 6px; border-radius: 6px; color: var(--ink); font-weight: 600; }
+.auth-badge-row { text-align: center; margin-bottom: 14px; }
+.auth-seg { margin-bottom: 16px; }
+.btn-approve-xs { background: var(--matcha-soft); color: var(--matcha); padding: 4px 11px; font-size: 12px; font-weight: 600; border-radius: 999px; border: 1px solid #C5DFCD; cursor: pointer; font-family: inherit; }
+.analysis-brief {
+  margin-top: 12px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--matcha-soft);
+  border: 1px solid #C5DFCD;
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.65;
+}
+.analysis-brief-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; font-weight: 700; color: var(--matcha); }
+.analysis-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
 
 /* App Shell */
 .app-shell { display: grid; grid-template-columns: 224px 1fr; min-height: 100vh; }
@@ -586,47 +599,159 @@ html, body {
 <body>
   <div id="toast-container" class="toast-container" aria-live="polite"></div>
 
-  <!-- LOGIN VIEW -->
+  <!-- AUTH VIEW (First-Run Space Setup OR Login / Passphrase Join Request) -->
   <section id="login-view" class="login-screen hidden">
     <div class="login-card">
       <div class="login-brand">
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjggMTI4Ij4KICA8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgcng9IjI4IiBmaWxsPSIjRkFGNkVGIi8+CiAgPGNpcmNsZSBjeD0iNjQiIGN5PSI0MiIgcj0iMzIiIGZpbGw9IiNGM0RGQzEiIG9wYWNpdHk9IjAuNTgiLz4KICA8Y2lyY2xlIGN4PSI2NCIgY3k9IjQyIiByPSIxOSIgZmlsbD0iI0U1Qjk3RSIgb3BhY2l0eT0iMC41NSIvPgogIDxwb2x5Z29uIHBvaW50cz0iNjQsNDIgMTQsMjYgMTQsNTQiIGZpbGw9IiNEOTlCNTIiIG9wYWNpdHk9IjAuMTgiLz4KICA8cG9seWdvbiBwb2ludHM9IjY0LDQyIDExNCwyNiAxMTQsNTQiIGZpbGw9IiNEOTlCNTIiIG9wYWNpdHk9IjAuMTgiLz4KICA8cG9seWdvbiBwb2ludHM9IjQ4LDk4IDgwLDk4IDcyLDUyIDU2LDUyIiBmaWxsPSIjMjQxRjFDIi8+CiAgPHBvbHlnb24gcG9pbnRzPSI1Mi4yLDc5IDc1LjgsNzkgNzQuMiw3MCA1My44LDcwIiBmaWxsPSIjRkFGNkVGIi8+CiAgPHJlY3QgeD0iNTEiIHk9IjQ4LjUiIHdpZHRoPSIyNiIgaGVpZ2h0PSI0LjUiIHJ4PSIyIiBmaWxsPSIjMjQxRjFDIi8+CiAgPHJlY3QgeD0iNTciIHk9IjM3LjUiIHdpZHRoPSIxNCIgaGVpZ2h0PSIxMSIgZmlsbD0iI0Q0OTE0MyIgc3Ryb2tlPSIjMjQxRjFDIiBzdHJva2Utd2lkdGg9IjIuMiIvPgogIDxwb2x5Z29uIHBvaW50cz0iNTMuNSwzNy41IDc0LjUsMzcuNSA2NCwyNyIgZmlsbD0iIzI0MUYxQyIvPgogIDxsaW5lIHgxPSIyNiIgeTE9Ijk4IiB4Mj0iMTAyIiB5Mj0iOTgiIHN0cm9rZT0iIzI0MUYxQyIgc3Ryb2tlLXdpZHRoPSI0LjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzOCIgeTE9IjEwNyIgeDI9IjkwIiB5Mj0iMTA3IiBzdHJva2U9IiNDODhBNEIiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjc1Ii8+Cjwvc3ZnPgo=" alt="灯塔" class="brand-logo" />
         <div>
-          <h1>灯塔 · Beacon</h1>
-          <p class="muted">长坡复利 · 个人财富空间</p>
+          <h1 id="auth-space-title">灯塔 · Beacon</h1>
+          <p id="auth-space-sub" class="muted">私密家庭财富空间</p>
         </div>
       </div>
 
-      <div class="member-picker-wrap">
-        <div id="login-member-pills" class="member-pills"></div>
-      </div>
-
-      <form id="login-form" class="stack-md">
-        <div>
-          <label class="field-label" for="login-username">账号</label>
-          <input id="login-username" class="input" type="text" placeholder="请输入账号" required autocomplete="username" />
+      <!-- STATE A: First-time Space Setup (Strictly ONE Unique Family Passphrase + Admin Account) -->
+      <div id="auth-setup-panel" class="hidden">
+        <div class="auth-badge-row">
+          <span class="pill pill-amber">首次开启 · 设置全局唯一家庭口令并注册主理人</span>
         </div>
-        <div>
-          <label class="field-label" for="login-password">密码</label>
-          <div class="pw-wrap">
-            <input id="login-password" class="input" type="password" placeholder="请输入密码" required autocomplete="current-password" />
-            <button type="button" class="pw-eye" data-toggle-pw="login-password" aria-label="显示密码">
-              <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-            </button>
+        <form id="setup-space-form" class="stack-sm">
+          <div>
+            <label class="field-label" for="setup-space-name">家庭空间名称</label>
+            <input id="setup-space-name" class="input input-sm" type="text" value="灯塔 · Beacon" required />
           </div>
-        </div>
-        <div class="remember-row">
-          <label class="checkbox-label">
-            <input id="login-remember" type="checkbox" checked />
-            <span>记住账号与密码（仅存本机）</span>
-          </label>
-        </div>
-        <div id="login-error" class="inline-error hidden"></div>
-        <button type="submit" class="btn btn-primary btn-full">进入灯塔</button>
-      </form>
+          <div>
+            <label class="field-label" for="setup-passphrase">唯一家庭口令（全局仅设 1 个，用于锁定家庭空间）</label>
+            <div class="pw-wrap">
+              <input id="setup-passphrase" class="input input-sm" type="password" placeholder="至少 4 位，如家庭专属暗号" required minlength="4" autocomplete="off" />
+              <button type="button" class="pw-eye" data-toggle-pw="setup-passphrase" aria-label="显示">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="setup-username">主理人账号</label>
+              <input id="setup-username" class="input input-sm" type="text" placeholder="英文或数字，至少2位" required minlength="2" autocomplete="username" />
+            </div>
+            <div>
+              <label class="field-label" for="setup-display">显示昵称</label>
+              <input id="setup-display" class="input input-sm" type="text" placeholder="如：小宇" required />
+            </div>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label class="field-label" for="setup-password">登录密码</label>
+              <div class="pw-wrap">
+                <input id="setup-password" class="input input-sm" type="password" placeholder="至少 6 位" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="pw-eye" data-toggle-pw="setup-password" aria-label="显示">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="field-label" for="setup-password2">确认密码</label>
+              <div class="pw-wrap">
+                <input id="setup-password2" class="input input-sm" type="password" placeholder="再次输入" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="pw-eye" data-toggle-pw="setup-password2" aria-label="显示">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="remember-row">
+            <label class="checkbox-label">
+              <input id="setup-demo-data" type="checkbox" checked />
+              <span>载入示例数据方便体验图表（随时可删）</span>
+            </label>
+          </div>
+          <div class="remember-row">
+            <label class="checkbox-label">
+              <input id="setup-remember" type="checkbox" checked />
+              <span>记住账号与密码（仅存本机）</span>
+            </label>
+          </div>
+          <div id="setup-error" class="inline-error hidden"></div>
+          <button type="submit" class="btn btn-primary btn-full">锁定空间并注册主理人</button>
+        </form>
+      </div>
 
-      <div class="login-hint">
-        初始账号 <code>me</code> · 密码 <code>family2026</code>
+      <!-- STATE B: Space Initialized — Clean Login (No Passphrase, No Default Password) | Join Request -->
+      <div id="auth-existing-panel" class="hidden">
+        <div id="auth-seg-bar" class="seg-bar auth-seg">
+          <button type="button" class="seg-btn active" data-auth-mode="login">账号登录</button>
+          <button type="button" class="seg-btn" data-auth-mode="register">口令申请加入</button>
+        </div>
+
+        <!-- Login Form (Username + Password only) -->
+        <div id="auth-pane-login">
+          <form id="login-form" class="stack-md">
+            <div>
+              <label class="field-label" for="login-username">账号</label>
+              <input id="login-username" class="input" type="text" placeholder="请输入你的登录账号" required autocomplete="username" />
+            </div>
+            <div>
+              <label class="field-label" for="login-password">密码</label>
+              <div class="pw-wrap">
+                <input id="login-password" class="input" type="password" placeholder="请输入密码" required autocomplete="current-password" />
+                <button type="button" class="pw-eye" data-toggle-pw="login-password" aria-label="显示密码">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="remember-row">
+              <label class="checkbox-label">
+                <input id="login-remember" type="checkbox" checked />
+                <span>记住账号与密码（仅存本机）</span>
+              </label>
+            </div>
+            <div id="login-error" class="inline-error hidden"></div>
+            <button type="submit" class="btn btn-primary btn-full">进入空间</button>
+          </form>
+        </div>
+
+        <!-- Join Request Form (Unique Family Passphrase + Pending Admin Approval) -->
+        <div id="auth-pane-register" class="hidden">
+          <p class="muted-sm" style="margin-bottom:10px;text-align:center">验证空间唯一家庭口令后提交，经主理人同意即可登录</p>
+          <form id="register-form" class="stack-sm">
+            <div>
+              <label class="field-label" for="reg-passphrase">唯一家庭口令</label>
+              <div class="pw-wrap">
+                <input id="reg-passphrase" class="input input-sm" type="password" placeholder="请输入空间唯一家庭口令" required autocomplete="off" />
+                <button type="button" class="pw-eye" data-toggle-pw="reg-passphrase" aria-label="显示">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="reg-username">申请账号</label>
+                <input id="reg-username" class="input input-sm" type="text" placeholder="英文/数字，≥2位" required minlength="2" autocomplete="username" />
+              </div>
+              <div>
+                <label class="field-label" for="reg-display">显示昵称</label>
+                <input id="reg-display" class="input input-sm" type="text" placeholder="自定义称呼" required />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label class="field-label" for="reg-relation">家庭关系</label>
+                <input id="reg-relation" class="input input-sm" type="text" placeholder="家人 / 伴侣" value="家人" required />
+              </div>
+              <div>
+                <label class="field-label" for="reg-password">登录密码</label>
+                <div class="pw-wrap">
+                  <input id="reg-password" class="input input-sm" type="password" placeholder="至少 6 位" required minlength="6" autocomplete="new-password" />
+                  <button type="button" class="pw-eye" data-toggle-pw="reg-password" aria-label="显示">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+            <div id="reg-feedback" class="hidden"></div>
+            <button type="submit" class="btn btn-primary btn-full">验证口令并申请加入</button>
+          </form>
+        </div>
       </div>
     </div>
   </section>
@@ -696,9 +821,9 @@ html, body {
         </div>
       </header>
 
-      <div id="default-pw-banner" class="pw-warn-banner hidden">
-        <span>当前仍为初始密码 <code>family2026</code>，建议尽快修改</span>
-        <button type="button" class="btn btn-primary btn-xs" data-goto="family">去改密码</button>
+      <div id="pending-join-banner" class="pw-warn-banner hidden">
+        <span id="pending-join-text">有新的家庭成员申请等待你审批</span>
+        <button type="button" class="btn btn-primary btn-xs" data-goto="family">去审批</button>
       </div>
 
       <!-- TAB 1: OVERVIEW -->
@@ -782,14 +907,14 @@ html, body {
             </div>
 
             <details class="collapse-box">
-              <summary>iPhone 如何从微信导入账单？ ▾</summary>
+              <summary>如何直接选择微信 / 支付宝账单文件？ ▾</summary>
               <div class="collapse-body">
-                1. 微信聊天（如文件传输助手）打开解压后的 <code>.xlsx</code> 或 <code>.csv</code> → 点右上角 <code>...</code> → <strong>存储到“文件”</strong>；<br/>
-                2. 回到「灯塔」点上方<strong>选择账单文件</strong>即可选中（系统自动去重、自动过滤余额宝/信用卡还款互转）；<br/>
-                3. 聊天记录或银行短信可直接复制后点<strong>粘贴微信聊天 / 短信</strong>一键识别。
+                1. <strong>iPhone</strong>：在微信聊天打开账单 <code>.xlsx</code>/<code>.csv</code> → 右上角 <code>...</code> → <strong>存储到“文件”</strong> → 回灯塔点<strong>选择账单文件</strong>直接选中（注：受苹果 iOS 沙盒隐私限制，任何第三方应用都无法直接读取微信聊天列表）；<br/>
+                2. <strong>Mac 本地版</strong>：点<strong>选择账单文件</strong>直接从访达选取微信本地文件，或把账单拖进 <code>inbox_bills/</code>，5 秒内自动归类并同步给 AGY。
               </div>
             </details>
 
+            <div id="bill-analysis-card" class="analysis-brief hidden"></div>
             <div id="bill-import-history" class="clean-list" style="margin-top:10px"></div>
           </div>
 
@@ -1004,13 +1129,22 @@ html, body {
           </div>
         </div>
 
+        <!-- Pending Join Requests (Admin Only) -->
+        <div id="pending-members-card" class="card hidden">
+          <div class="card-head">
+            <h3>待审批加入申请</h3>
+            <span class="pill pill-amber">需主理人同意</span>
+          </div>
+          <div id="pending-members-list" class="clean-list"></div>
+        </div>
+
         <div class="grid-2">
           <!-- Change Password Card -->
           <div class="card">
             <div class="card-head"><h3>修改登录密码</h3></div>
             <form id="change-pw-form" class="stack-sm">
               <div class="pw-wrap">
-                <input id="old-pw" class="input input-sm" type="password" placeholder="原密码（初始为 family2026）" required autocomplete="current-password" />
+                <input id="old-pw" class="input input-sm" type="password" placeholder="当前登录密码" required autocomplete="current-password" />
                 <button type="button" class="pw-eye" data-toggle-pw="old-pw" aria-label="显示">
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
@@ -1018,6 +1152,12 @@ html, body {
               <div class="pw-wrap">
                 <input id="new-pw" class="input input-sm" type="password" placeholder="新密码（至少 6 位）" required minlength="6" autocomplete="new-password" />
                 <button type="button" class="pw-eye" data-toggle-pw="new-pw" aria-label="显示">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+                </button>
+              </div>
+              <div class="pw-wrap">
+                <input id="new-pw2" class="input input-sm" type="password" placeholder="再次确认新密码" required minlength="6" autocomplete="new-password" />
+                <button type="button" class="pw-eye" data-toggle-pw="new-pw2" aria-label="显示">
                   <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
                 </button>
               </div>
@@ -1029,11 +1169,36 @@ html, body {
           <!-- Custom Family Members Card -->
           <div class="card">
             <div class="card-head">
-              <h3>空间成员（自由设计）</h3>
+              <h3>空间成员</h3>
               <button id="btn-open-add-member" class="btn btn-secondary btn-xs">+ 添加成员</button>
             </div>
             <div id="members-list" class="clean-list"></div>
           </div>
+        </div>
+
+        <!-- Single Unique Family Passphrase Management (Admin Only) -->
+        <div id="passphrase-admin-card" class="card hidden">
+          <div class="card-head">
+            <h3>唯一家庭口令管理</h3>
+            <span class="pill pill-green">全局仅存在 1 个</span>
+          </div>
+          <p class="muted-sm" style="margin-bottom:10px">成员通过口令申请加入后，仍需由主理人同意方可登录；更换后旧口令立即失效。</p>
+          <form id="rotate-pp-form" class="inline-form">
+            <div class="pw-wrap" style="flex:1;min-width:150px">
+              <input id="pp-admin-pw" class="input input-sm" type="password" placeholder="主理人当前密码" required />
+              <button type="button" class="pw-eye" data-toggle-pw="pp-admin-pw" aria-label="显示">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <div class="pw-wrap" style="flex:1;min-width:160px">
+              <input id="pp-new-code" class="input input-sm" type="password" placeholder="新唯一家庭口令（≥4位）" required minlength="4" />
+              <button type="button" class="pw-eye" data-toggle-pw="pp-new-code" aria-label="显示">
+                <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
+            <button type="submit" class="btn btn-secondary btn-sm">更换唯一口令</button>
+          </form>
+          <div id="pp-feedback" class="hidden" style="margin-top:8px"></div>
         </div>
 
         <!-- Backup & Sync Card -->
@@ -1314,8 +1479,8 @@ html, body {
 (() => {
   "use strict";
 
-  const STORAGE_KEY = "fwos_offline_db_v1";
-  const SESSION_KEY = "fwos_offline_session_v1";
+  const STORAGE_KEY = "beacon_offline_db_v2";
+  const SESSION_KEY = "beacon_offline_session_v2";
   const origFetch = window.fetch.bind(window);
 
   // ---------------- Pure-JS Seed Data (Zero Real Personal Data) ----------------
@@ -1352,49 +1517,62 @@ html, body {
     return h === stored;
   }
 
-  async function createSeedDB() {
+  function seedStarterDataForMember(db, mid) {
     const now = nowIso();
     const ym = todayStr().slice(0, 7);
-    const pwMe = await hashPw("family2026", "s_me");
+    if (db.assets.length === 0) {
+      db.assets.push(
+        { id: db.seq.asset++, member_id: mid, category: "流动资产", asset_bucket: "cash_mmf", name: "活期存款（工资主卡）", institution: "浦发银行", currency: "CNY", amount: 8000, expected_yield: 0.002, liquidity: "高(T+0)", visibility: "shared", note: "示例：请改为你的真实余额", updated_at: now },
+        { id: db.seq.asset++, member_id: mid, category: "流动资产", asset_bucket: "cash_mmf", name: "活期存款（享乐预算卡）", institution: "平安银行", currency: "CNY", amount: 4000, expected_yield: 0.002, liquidity: "高(T+0)", visibility: "shared", note: "示例：独立做每月弹性消费上限", updated_at: now },
+        { id: db.seq.asset++, member_id: mid, category: "流动资产", asset_bucket: "cash_mmf", name: "应急金货币基金", institution: "余额宝 / 零钱通", currency: "CNY", amount: 3000, expected_yield: 0.0085, liquidity: "高(T+0)", visibility: "shared", note: "目标先存满6个月生存应急金 ¥21,000", updated_at: now },
+        { id: db.seq.asset++, member_id: mid, category: "稳健投资", asset_bucket: "cn_bonds", name: "中国国债/短债ETF", institution: "境内合规券商(待开)", currency: "CNY", amount: 0, expected_yield: 0.023, liquidity: "中(T+1)", visibility: "shared", note: "防守压舱石", updated_at: now },
+        { id: db.seq.asset++, member_id: mid, category: "权益投资", asset_bucket: "cn_equity", name: "A股宽基ETF(沪深300/A500)", institution: "境内合规券商(待开)", currency: "CNY", amount: 0, expected_yield: 0.07, liquidity: "高(T+1)", visibility: "shared", note: "长期定投核心舱", updated_at: now },
+        { id: db.seq.asset++, member_id: mid, category: "权益投资", asset_bucket: "global_qdii", name: "海外宽基QDII(标普500/纳指)", institution: "境内券商/场外平台", currency: "CNY", amount: 0, expected_yield: 0.08, liquidity: "高(盯溢价)", visibility: "shared", note: "人民币合规配置全球资产", updated_at: now },
+        { id: db.seq.asset++, member_id: mid, category: "避险资产", asset_bucket: "gold_etf", name: "国内黄金ETF(518880)", institution: "境内合规券商(待开)", currency: "CNY", amount: 0, expected_yield: 0.045, liquidity: "高(T+0)", visibility: "shared", note: "抗通胀保险丝，上限10%", updated_at: now },
+        { id: db.seq.asset++, member_id: mid, category: "负债", asset_bucket: "debt", name: "信用卡未出账 / 分期", institution: "各平台", currency: "CNY", amount: 0, expected_yield: 0, liquidity: "短债", visibility: "private", note: "默认仅本人私密可见", updated_at: now }
+      );
+    }
+    if (db.transactions.length === 0) {
+      db.transactions.push(
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-01`, direction: "收入", category: "工资收入", subcategory: "税后月薪", account: "浦发银行工资卡", amount: 10500, is_essential: 1, visibility: "shared", note: "示例：月入一万出头", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-02`, direction: "支出", category: "居住", subcategory: "房租水电网", account: "浦发银行工资卡", amount: 2400, is_essential: 1, visibility: "shared", note: "示例固定居住支出", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-05`, direction: "支出", category: "日常餐饮", subcategory: "工作日三餐", account: "微信/支付宝", amount: 1500, is_essential: 1, visibility: "shared", note: "示例日常餐食", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-08`, direction: "支出", category: "餐饮外卖聚餐", subcategory: "外卖奶茶", account: "平安银行卡", amount: 1100, is_essential: 0, visibility: "shared", note: "示例弹性消费", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-10`, direction: "支出", category: "交通", subcategory: "地铁打车", account: "微信/支付宝", amount: 450, is_essential: 1, visibility: "shared", note: "示例通勤", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-12`, direction: "支出", category: "购物消费", subcategory: "数码服饰日用", account: "平安银行卡", amount: 1350, is_essential: 0, visibility: "shared", note: "示例弹性购物", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-15`, direction: "支出", category: "娱乐订阅", subcategory: "影音社交", account: "平安银行卡", amount: 1000, is_essential: 0, visibility: "shared", note: "示例订阅社交", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-18`, direction: "支出", category: "自我提升", subcategory: "书籍课程体检", account: "浦发银行工资卡", amount: 400, is_essential: 1, visibility: "shared", note: "示例人力资本投入", created_at: now, dedup_hash: "" },
+        { id: db.seq.tx++, member_id: mid, tx_date: `${ym}-20`, direction: "储蓄转入", category: "应急金", subcategory: "货币基金安全垫", account: "余额宝/零钱通", amount: 2300, is_essential: 1, visibility: "shared", note: "示例结余储蓄", created_at: now, dedup_hash: "" }
+      );
+    }
+    if (db.brokers.length === 0) {
+      const b1 = db.seq.broker++, b2 = db.seq.broker++, b3 = db.seq.broker++;
+      db.brokers.push(
+        { id: b1, member_id: mid, platform_name: "支付宝 / 蚂蚁财富", platform_type: "境内场外基金", account_alias: "零门槛定投户", linked_bank: "浦发银行 / 平安银行", fee_note: "指数C类0申购费；QDII联接0场内溢价", status: "已对接", official_url: "https://www.alipay.com", visibility: "shared", note: "适合第1年小白自动定投（绝不存密码）", updated_at: now },
+        { id: b2, member_id: mid, platform_name: "境内持牌 A 股券商（待选）", platform_type: "境内A股券商", account_alias: "低佣金场内ETF主力户", linked_bank: "浦发银行一类卡", fee_note: "核对ETF佣金万0.5–万1及是否免5", status: "待开户", official_url: "https://www.htsc.com.cn", visibility: "shared", note: "官方App本人实名开户", updated_at: now },
+        { id: b3, member_id: mid, platform_name: "汇丰香港 HSBC One", platform_type: "境外备用账户", account_alias: "未来赴港消费与备用卡", linked_bank: "港澳通行证 + 入境小白条", fee_note: "免年费/无最低存款门槛；严守外汇合规", status: "规划中", official_url: "https://www.hsbc.com.hk", visibility: "shared", note: "境外旅游消费与合法境外收入承接", updated_at: now }
+      );
+      db.positions.push(
+        { id: db.seq.pos++, broker_account_id: b2, member_id: mid, code: "511010", name: "国债ETF（或短债基）", asset_bucket: "cn_bonds", shares: 0, avg_cost: 0, latest_price: 140.0, premium_rate: 0.001, visibility: "shared", note: "防守压舱石，目标权重 15%", updated_at: now },
+        { id: db.seq.pos++, broker_account_id: b2, member_id: mid, code: "510300", name: "沪深300ETF（华泰柏瑞）", asset_bucket: "cn_equity", shares: 0, avg_cost: 0, latest_price: 4.10, premium_rate: 0.001, visibility: "shared", note: "A股核心宽基，目标权重 35%", updated_at: now },
+        { id: db.seq.pos++, broker_account_id: b1, member_id: mid, code: "513500", name: "标普500ETF / 场外QDII联接", asset_bucket: "global_qdii", shares: 0, avg_cost: 0, latest_price: 2.15, premium_rate: 0.028, visibility: "shared", note: "示例溢价+2.8%（触发风控黄灯提醒优先场外联接）", updated_at: now },
+        { id: db.seq.pos++, broker_account_id: b2, member_id: mid, code: "518880", name: "黄金ETF（华安）", asset_bucket: "gold_etf", shares: 0, avg_cost: 0, latest_price: 6.20, premium_rate: 0.002, visibility: "shared", note: "抗通胀与危机对冲，目标权重 10%", updated_at: now }
+      );
+    }
+  }
 
+  async function createSeedDB() {
+    // Clean initial state: zero pre-seeded accounts, zero default passwords!
+    // User initializes space by setting ONE unique family passphrase + registering first admin account.
     return {
-      seq: { member: 2, asset: 20, tx: 20, bill: 1, broker: 10, pos: 10, order: 1, audit: 2 },
-      members: [
-        { id: 1, username: "me", display_name: "我（主理人）", role: "admin", relation: "本人", age: 22, monthly_salary: 10500, password_hash: pwMe, avatar_color: "#2563EB", created_at: now },
-      ],
-      assets: [
-        { id: 1, member_id: 1, category: "流动资产", asset_bucket: "cash_mmf", name: "活期存款（工资主卡）", institution: "浦发银行", currency: "CNY", amount: 8000, expected_yield: 0.002, liquidity: "高(T+0)", visibility: "shared", note: "示例：请改为你的真实余额", updated_at: now },
-        { id: 2, member_id: 1, category: "流动资产", asset_bucket: "cash_mmf", name: "活期存款（享乐预算卡）", institution: "平安银行", currency: "CNY", amount: 4000, expected_yield: 0.002, liquidity: "高(T+0)", visibility: "shared", note: "示例：独立做每月弹性消费上限", updated_at: now },
-        { id: 3, member_id: 1, category: "流动资产", asset_bucket: "cash_mmf", name: "应急金货币基金", institution: "余额宝 / 零钱通", currency: "CNY", amount: 3000, expected_yield: 0.0085, liquidity: "高(T+0)", visibility: "shared", note: "目标先存满6个月生存应急金 ¥21,000", updated_at: now },
-        { id: 4, member_id: 1, category: "稳健投资", asset_bucket: "cn_bonds", name: "中国国债/短债ETF", institution: "境内合规券商(待开)", currency: "CNY", amount: 0, expected_yield: 0.023, liquidity: "中(T+1)", visibility: "shared", note: "防守压舱石", updated_at: now },
-        { id: 5, member_id: 1, category: "权益投资", asset_bucket: "cn_equity", name: "A股宽基ETF(沪深300/A500)", institution: "境内合规券商(待开)", currency: "CNY", amount: 0, expected_yield: 0.07, liquidity: "高(T+1)", visibility: "shared", note: "长期定投核心舱", updated_at: now },
-        { id: 6, member_id: 1, category: "权益投资", asset_bucket: "global_qdii", name: "海外宽基QDII(标普500/纳指)", institution: "境内券商/场外平台", currency: "CNY", amount: 0, expected_yield: 0.08, liquidity: "高(盯溢价)", visibility: "shared", note: "人民币合规配置全球资产", updated_at: now },
-        { id: 7, member_id: 1, category: "避险资产", asset_bucket: "gold_etf", name: "国内黄金ETF(518880)", institution: "境内合规券商(待开)", currency: "CNY", amount: 0, expected_yield: 0.045, liquidity: "高(T+0)", visibility: "shared", note: "抗通胀保险丝，上限10%", updated_at: now },
-        { id: 8, member_id: 1, category: "负债", asset_bucket: "debt", name: "信用卡未出账 / 分期", institution: "各平台", currency: "CNY", amount: 0, expected_yield: 0, liquidity: "短债", visibility: "private", note: "默认仅本人私密可见", updated_at: now },
-      ],
-      transactions: [
-        { id: 1, member_id: 1, tx_date: `${ym}-01`, direction: "收入", category: "工资收入", subcategory: "税后月薪", account: "浦发银行工资卡", amount: 10500, is_essential: 1, visibility: "shared", note: "示例：月入一万出头", created_at: now, dedup_hash: "" },
-        { id: 2, member_id: 1, tx_date: `${ym}-02`, direction: "支出", category: "居住", subcategory: "房租水电网", account: "浦发银行工资卡", amount: 2400, is_essential: 1, visibility: "shared", note: "示例固定居住支出", created_at: now, dedup_hash: "" },
-        { id: 3, member_id: 1, tx_date: `${ym}-05`, direction: "支出", category: "日常餐饮", subcategory: "工作日三餐", account: "微信/支付宝", amount: 1500, is_essential: 1, visibility: "shared", note: "示例日常餐食", created_at: now, dedup_hash: "" },
-        { id: 4, member_id: 1, tx_date: `${ym}-08`, direction: "支出", category: "餐饮外卖聚餐", subcategory: "外卖奶茶", account: "平安银行卡", amount: 1100, is_essential: 0, visibility: "shared", note: "示例弹性消费", created_at: now, dedup_hash: "" },
-        { id: 5, member_id: 1, tx_date: `${ym}-10`, direction: "支出", category: "交通", subcategory: "地铁打车", account: "微信/支付宝", amount: 450, is_essential: 1, visibility: "shared", note: "示例通勤", created_at: now, dedup_hash: "" },
-        { id: 6, member_id: 1, tx_date: `${ym}-12`, direction: "支出", category: "购物消费", subcategory: "数码服饰日用", account: "平安银行卡", amount: 1350, is_essential: 0, visibility: "shared", note: "示例弹性购物", created_at: now, dedup_hash: "" },
-        { id: 7, member_id: 1, tx_date: `${ym}-15`, direction: "支出", category: "娱乐订阅", subcategory: "影音社交", account: "平安银行卡", amount: 1000, is_essential: 0, visibility: "shared", note: "示例订阅社交", created_at: now, dedup_hash: "" },
-        { id: 8, member_id: 1, tx_date: `${ym}-18`, direction: "支出", category: "自我提升", subcategory: "书籍课程体检", account: "浦发银行工资卡", amount: 400, is_essential: 1, visibility: "shared", note: "示例人力资本投入", created_at: now, dedup_hash: "" },
-        { id: 9, member_id: 1, tx_date: `${ym}-20`, direction: "储蓄转入", category: "应急金", subcategory: "货币基金安全垫", account: "余额宝/零钱通", amount: 2300, is_essential: 1, visibility: "shared", note: "示例结余储蓄", created_at: now, dedup_hash: "" },
-      ],
+      seq: { member: 1, asset: 1, tx: 1, bill: 1, broker: 1, pos: 1, order: 1, audit: 1 },
+      family_passphrase: null, // Strictly singleton: { hash, updated_at, updated_by }
+      members: [],
+      assets: [],
+      transactions: [],
       bill_imports: [],
-      brokers: [
-        { id: 1, member_id: 1, platform_name: "支付宝 / 蚂蚁财富", platform_type: "境内场外基金", account_alias: "零门槛定投户", linked_bank: "浦发银行 / 平安银行", fee_note: "指数C类0申购费；QDII联接0场内溢价", status: "已对接", official_url: "https://www.alipay.com", visibility: "shared", note: "适合第1年小白自动定投（绝不存密码）", updated_at: now },
-        { id: 2, member_id: 1, platform_name: "境内持牌 A 股券商（待选）", platform_type: "境内A股券商", account_alias: "低佣金场内ETF主力户", linked_bank: "浦发银行一类卡", fee_note: "核对ETF佣金万0.5–万1及是否免5", status: "待开户", official_url: "https://www.htsc.com.cn", visibility: "shared", note: "官方App本人实名开户", updated_at: now },
-        { id: 3, member_id: 1, platform_name: "汇丰香港 HSBC One", platform_type: "境外备用账户", account_alias: "未来赴港消费与备用卡", linked_bank: "港澳通行证 + 入境小白条", fee_note: "免年费/无最低存款门槛；严守外汇合规", status: "规划中", official_url: "https://www.hsbc.com.hk", visibility: "shared", note: "境外旅游消费与合法境外收入承接", updated_at: now },
-      ],
-      positions: [
-        { id: 1, broker_account_id: 2, member_id: 1, code: "511010", name: "国债ETF（或短债基）", asset_bucket: "cn_bonds", shares: 0, avg_cost: 0, latest_price: 140.0, premium_rate: 0.001, visibility: "shared", note: "防守压舱石，目标权重 15%", updated_at: now },
-        { id: 2, broker_account_id: 2, member_id: 1, code: "510300", name: "沪深300ETF（华泰柏瑞）", asset_bucket: "cn_equity", shares: 0, avg_cost: 0, latest_price: 4.10, premium_rate: 0.001, visibility: "shared", note: "A股核心宽基，目标权重 35%", updated_at: now },
-        { id: 3, broker_account_id: 1, member_id: 1, code: "513500", name: "标普500ETF / 场外QDII联接", asset_bucket: "global_qdii", shares: 0, avg_cost: 0, latest_price: 2.15, premium_rate: 0.028, visibility: "shared", note: "示例溢价+2.8%（触发风控黄灯提醒优先场外联接）", updated_at: now },
-        { id: 4, broker_account_id: 2, member_id: 1, code: "518880", name: "黄金ETF（华安）", asset_bucket: "gold_etf", shares: 0, avg_cost: 0, latest_price: 6.20, premium_rate: 0.002, visibility: "shared", note: "抗通胀与危机对冲，目标权重 10%", updated_at: now },
-      ],
+      brokers: [],
+      positions: [],
       orders: [],
       plan_config: {
         family_name: "灯塔 · Beacon",
@@ -1427,9 +1605,7 @@ html, body {
         { id: 8, term: "储蓄-投资连续体 & 涨薪50%法则", plain_aliases: "本金太少 工资低 存不下钱 22岁怎么做 消费膨胀", one_liner: "净资产还小的前5年，提高储蓄率远比追求高收益管用；涨薪存一半。", analogy: "1万赚10%只有1千，月多存2千一年多2.4万——早期靠风、后期靠洋流。", why_it_matters: "把精力拉回“记账堵漏 + 提升月薪 + 稳健定投”正道。", action_rule: "目标把储蓄率拉到35%-45%，以后每次涨薪50%进投资舱。", category: "财富思维" },
         { id: 9, term: "杠杆与负债红线", plain_aliases: "借钱炒股 花呗分期 消费贷 融资 两倍杠杆 合约", one_liner: "借钱放大本金：遇正常-35%熊市，2倍杠杆就能亏掉76%甚至爆仓。", analogy: "在悬崖边蒙眼狂奔，赢十次不够一次摔落粉身碎骨。", why_it_matters: "任何年化>5%消费负债都在反向吞噬你的复利。", action_rule: "铁律：零消费贷、零借钱投资、远离高息币圈套利与合约。", category: "风控红线" },
       ],
-      audit_log: [
-        { id: 1, actor: "Beacon_App", action: "init", summary: "初始化「灯塔 · Beacon」离线独立版：仅含本人账号，所有真实财务数据 100% 仅保存在你当前设备本地。", created_at: now },
-      ],
+      audit_log: [],
     };
   }
 
@@ -2124,7 +2300,7 @@ html, body {
   }
 
   function ownerMeta(db, mid) {
-    const m = db.members.find((x) => x.id === mid) || db.members[0];
+    const m = db.members.find((x) => x.id === mid) || db.members[0] || { username: "admin", display_name: "我", avatar_color: "#241F1C" };
     return { owner_username: m.username, owner_name: m.display_name, owner_color: m.avatar_color };
   }
 
@@ -2219,28 +2395,133 @@ html, body {
     const db = await loadDB();
 
     if (path === "/api/auth/me") {
+      const spaceInit = db.members.length > 0;
+      const ppConfigured = Boolean(db.family_passphrase && db.family_passphrase.hash);
       const sid = Number(localStorage.getItem(SESSION_KEY) || "0");
       const m = db.members.find((x) => x.id === sid);
       if (!m) {
         return jsonResp({
           authenticated: false,
-          hide_accounts: false,
-          available_accounts: db.members.map((x) => ({ username: x.username, display_name: x.display_name, relation: x.relation, avatar_color: x.avatar_color })),
+          space_initialized: spaceInit,
+          passphrase_configured: ppConfigured,
+          family_name: (db.plan_config && db.plan_config.family_name) || "灯塔 · Beacon",
+          hide_accounts: true,
+          available_accounts: [],
         });
       }
       const safe = enrichMember(m);
-      safe.using_default_password = await verifyPw("family2026", m.password_hash);
-      return jsonResp({ authenticated: true, member: safe });
+      safe.using_default_password = false;
+      return jsonResp({
+        authenticated: true,
+        space_initialized: spaceInit,
+        passphrase_configured: ppConfigured,
+        passphrase_updated_at: db.family_passphrase ? db.family_passphrase.updated_at : "",
+        family_name: (db.plan_config && db.plan_config.family_name) || "灯塔 · Beacon",
+        member: safe,
+      });
+    }
+
+    if (path === "/api/auth/setup-space" && method === "POST") {
+      if (db.members.length > 0 || (db.family_passphrase && db.family_passphrase.hash)) {
+        return jsonResp({ error: "家庭空间已锁定，全局只能存在一个家庭口令，请直接登录或使用现有口令注册" }, 409);
+      }
+      const pp = String(body.family_passphrase || "").trim();
+      const uname = String(body.username || "").trim().toLowerCase();
+      const dname = String(body.display_name || "").trim();
+      const rel = String(body.relation || "本人").trim() || "本人";
+      const fname = String(body.family_name || "灯塔 · Beacon").trim() || "灯塔 · Beacon";
+      const pw = String(body.password || "");
+      if (pp.length < 4) return jsonResp({ error: "唯一家庭口令长度至少 4 位" }, 400);
+      if (uname.length < 2) return jsonResp({ error: "登录用户名至少 2 个字符" }, 400);
+      if (!dname) return jsonResp({ error: "请填写显示昵称" }, 400);
+      if (pw.length < 6) return jsonResp({ error: "登录密码长度至少 6 位" }, 400);
+
+      const now = nowIso();
+      const ppSalt = "pp_" + Math.random().toString(36).slice(2, 10);
+      const pwSalt = "s_" + Math.random().toString(36).slice(2, 10);
+      db.family_passphrase = { hash: await hashPw(pp, ppSalt), updated_at: now, updated_by: uname };
+      db.plan_config.family_name = fname;
+      const admin = {
+        id: db.seq.member++,
+        username: uname,
+        display_name: dname,
+        role: "admin",
+        status: "active",
+        relation: rel,
+        age: Number(body.age || 22),
+        monthly_salary: 0,
+        password_hash: await hashPw(pw, pwSalt),
+        avatar_color: "#241F1C",
+        created_at: now,
+      };
+      db.members.push(admin);
+      if (body.include_demo_data !== false) seedStarterDataForMember(db, admin.id);
+      addAudit(db, uname, "setup_space", `创建家庭空间「${fname}」并锁定全局唯一家庭口令，注册管理员 ${dname} (@${uname})`);
+      saveDB();
+      localStorage.setItem(SESSION_KEY, String(admin.id));
+      const safe = enrichMember(admin);
+      safe.using_default_password = false;
+      return jsonResp({ ok: true, member: safe }, 201);
+    }
+
+    if (path === "/api/auth/register" && method === "POST") {
+      if (db.members.length === 0 || !db.family_passphrase || !db.family_passphrase.hash) {
+        return jsonResp({ error: "尚未创建家庭空间，请先设置唯一家庭口令并创建空间" }, 400);
+      }
+      const pp = String(body.family_passphrase || "").trim();
+      if (!(await verifyPw(pp, db.family_passphrase.hash))) {
+        return jsonResp({ error: "家庭口令不正确，无法进入该家庭空间" }, 403);
+      }
+      const uname = String(body.username || "").trim().toLowerCase();
+      const dname = String(body.display_name || "").trim();
+      const rel = String(body.relation || "家人").trim() || "家人";
+      const pw = String(body.password || "");
+      if (uname.length < 2) return jsonResp({ error: "登录用户名至少 2 个字符" }, 400);
+      if (!dname) return jsonResp({ error: "请填写显示昵称" }, 400);
+      if (pw.length < 6) return jsonResp({ error: "登录密码长度至少 6 位" }, 400);
+      if (db.members.some((x) => x.username.toLowerCase() === uname)) {
+        return jsonResp({ error: "该用户名已被占用，请更换一个" }, 400);
+      }
+      const salt = "s_" + Math.random().toString(36).slice(2, 10);
+      const m = {
+        id: db.seq.member++,
+        username: uname,
+        display_name: dname,
+        role: "member",
+        status: "pending",
+        relation: rel,
+        age: Number(body.age || 30),
+        monthly_salary: 0,
+        password_hash: await hashPw(pw, salt),
+        avatar_color: body.avatar_color || "#4A7C59",
+        created_at: nowIso(),
+      };
+      db.members.push(m);
+      addAudit(db, uname, "request_join", `${dname} (@${uname}) 通过唯一家庭口令提交加入申请，等待管理者审批`);
+      saveDB();
+      return jsonResp({
+        ok: true,
+        pending_approval: true,
+        message: "家庭口令验证通过！加入申请已提交，等待空间管理者同意后即可登录。",
+        member: enrichMember(m),
+      }, 201);
     }
 
     if (path === "/api/auth/login" && method === "POST") {
-      const m = db.members.find((x) => x.username === String(body.username || "").trim());
+      if (db.members.length === 0) {
+        return jsonResp({ error: "尚未创建家庭空间，请先设置唯一家庭口令并注册首个账号" }, 400);
+      }
+      const uname = String(body.username || "").trim().toLowerCase();
+      const m = db.members.find((x) => x.username.toLowerCase() === uname);
       if (!m || !(await verifyPw(String(body.password || ""), m.password_hash))) {
         return jsonResp({ error: "账号或密码不正确" }, 401);
       }
+      if ((m.status || "active") !== "active") {
+        return jsonResp({ error: "你的加入申请正在等待家庭管理者审批，通过后即可登录" }, 403);
+      }
       localStorage.setItem(SESSION_KEY, String(m.id));
       const safe = enrichMember(m);
-      safe.using_default_password = await verifyPw("family2026", m.password_hash);
+      safe.using_default_password = false;
       return jsonResp({ ok: true, member: safe });
     }
 
@@ -2250,19 +2531,46 @@ html, body {
     }
 
     const sid = Number(localStorage.getItem(SESSION_KEY) || "0");
-    const member = db.members.find((x) => x.id === sid);
+    const member = db.members.find((x) => x.id === sid && (x.status || "active") === "active");
     if (!member) return jsonResp({ error: "请先登录家庭账号" }, 401);
 
     const scope = u.searchParams.get("scope") || "family";
     const month = u.searchParams.get("month") || "all";
 
-    if (path === "/api/members" && method === "GET") return jsonResp({ members: db.members.map(enrichMember) });
+    if (path === "/api/members" && method === "GET") {
+      let list = db.members.map((x) => ({ status: "active", ...enrichMember(x) }));
+      if (member.role !== "admin") list = list.filter((x) => x.status === "active");
+      else list.sort((a, b) => (a.status === "pending" ? 0 : 1) - (b.status === "pending" ? 0 : 1) || a.id - b.id);
+      return jsonResp({ members: list });
+    }
+    if (path.startsWith("/api/members/") && path.endsWith("/approve") && method === "POST") {
+      if (member.role !== "admin") return jsonResp({ error: "仅空间管理者可审批加入申请" }, 403);
+      const mid = Number(path.split("/").slice(-2, -1)[0]);
+      const target = db.members.find((x) => x.id === mid);
+      if (!target) return jsonResp({ error: "成员申请不存在" }, 404);
+      target.status = "active";
+      addAudit(db, member.username, "approve_member", `管理者同意 ${target.display_name} (@${target.username}) 加入家庭空间`);
+      saveDB();
+      return jsonResp({ ok: true, member: enrichMember(target) });
+    }
+    if (path.startsWith("/api/members/") && path.endsWith("/reject") && method === "POST") {
+      if (member.role !== "admin") return jsonResp({ error: "仅空间管理者可拒绝加入申请" }, 403);
+      const mid = Number(path.split("/").slice(-2, -1)[0]);
+      const target = db.members.find((x) => x.id === mid);
+      if (!target) return jsonResp({ error: "成员申请不存在" }, 404);
+      if ((target.status || "active") !== "pending") return jsonResp({ error: "该成员已激活，请使用移除功能" }, 400);
+      db.members = db.members.filter((x) => x.id !== mid);
+      addAudit(db, member.username, "reject_member", `管理者拒绝了 ${target.display_name} (@${target.username}) 的加入申请`);
+      saveDB();
+      return jsonResp({ ok: true });
+    }
     if (path === "/api/members" && method === "POST") {
       if (member.role !== "admin") return jsonResp({ error: "仅管理员可添加成员" }, 403);
       const uname = String(body.username || "").trim().toLowerCase();
-      if (!uname || db.members.some((x) => x.username === uname)) return jsonResp({ error: "账号不能为空或已存在" }, 400);
-      const salt = "s_" + Math.random().toString(36).slice(2, 8);
-      db.members.push({ id: db.seq.member++, username: uname, display_name: body.display_name, role: "member", relation: body.relation || "家人", age: Number(body.age || 30), monthly_salary: 0, password_hash: await hashPw(body.password, salt), avatar_color: body.avatar_color || "#4A7C59", created_at: nowIso() });
+      if (uname.length < 2 || db.members.some((x) => x.username.toLowerCase() === uname)) return jsonResp({ error: "账号至少 2 位且不能重复" }, 400);
+      if (String(body.password || "").length < 6) return jsonResp({ error: "登录密码至少 6 位" }, 400);
+      const salt = "s_" + Math.random().toString(36).slice(2, 10);
+      db.members.push({ id: db.seq.member++, username: uname, display_name: body.display_name, role: "member", status: "active", relation: body.relation || "家人", age: Number(body.age || 30), monthly_salary: 0, password_hash: await hashPw(body.password, salt), avatar_color: body.avatar_color || "#4A7C59", created_at: nowIso() });
       addAudit(db, member.username, "add_member", `新增成员：${body.display_name} (@${uname})`);
       saveDB();
       return jsonResp({ ok: true }, 201);
@@ -2273,8 +2581,8 @@ html, body {
       const target = db.members.find((x) => x.id === mid);
       if (!target) return jsonResp({ error: "成员不存在" }, 404);
       const newU = String(body.username ?? target.username).trim().toLowerCase();
-      if (!newU) return jsonResp({ error: "用户名不能为空" }, 400);
-      if (db.members.some((x) => x.username === newU && x.id !== mid)) return jsonResp({ error: "该用户名已被占用" }, 400);
+      if (newU.length < 2) return jsonResp({ error: "用户名至少 2 个字符" }, 400);
+      if (db.members.some((x) => x.username.toLowerCase() === newU && x.id !== mid)) return jsonResp({ error: "该用户名已被占用" }, 400);
       target.username = newU;
       target.display_name = String(body.display_name ?? target.display_name).trim() || target.display_name;
       target.relation = String(body.relation ?? target.relation).trim() || target.relation;
@@ -2296,6 +2604,7 @@ html, body {
       return jsonResp({ ok: true });
     }
     if (path === "/api/settings" && method === "PUT") {
+      if (member.role !== "admin") return jsonResp({ error: "仅家庭主理人可修改空间名称与全局配置" }, 403);
       Object.assign(db.plan_config, body);
       addAudit(db, member.username, "update_settings", "更新空间名称与配置");
       saveDB();
@@ -2303,12 +2612,26 @@ html, body {
     }
 
     if (path === "/api/auth/change-password" && method === "POST") {
-      if (!(await verifyPw(body.old_password, member.password_hash))) return jsonResp({ error: "原密码错误" }, 400);
-      const salt = "s_" + Math.random().toString(36).slice(2, 8);
+      if (String(body.new_password || "").length < 6) return jsonResp({ error: "新密码长度至少 6 位" }, 400);
+      if (!(await verifyPw(String(body.old_password || ""), member.password_hash))) return jsonResp({ error: "原密码错误" }, 400);
+      const salt = "s_" + Math.random().toString(36).slice(2, 10);
       member.password_hash = await hashPw(body.new_password, salt);
       addAudit(db, member.username, "change_password", `${member.display_name} 已更新本地密码`);
       saveDB();
       return jsonResp({ ok: true });
+    }
+
+    if (path === "/api/auth/family-passphrase" && method === "POST") {
+      if (member.role !== "admin") return jsonResp({ error: "仅空间管理员可更换唯一家庭口令" }, 403);
+      if (!(await verifyPw(String(body.current_password || ""), member.password_hash))) return jsonResp({ error: "管理员登录密码不正确" }, 400);
+      const newPp = String(body.new_passphrase || "").trim();
+      if (newPp.length < 4) return jsonResp({ error: "新家庭口令长度至少 4 位" }, 400);
+      const now = nowIso();
+      const ppSalt = "pp_" + Math.random().toString(36).slice(2, 10);
+      db.family_passphrase = { hash: await hashPw(newPp, ppSalt), updated_at: now, updated_by: member.username };
+      addAudit(db, member.username, "rotate_family_passphrase", "管理员更换了空间唯一家庭口令（旧口令已立即失效）");
+      saveDB();
+      return jsonResp({ ok: true, updated_at: now });
     }
 
     if (path === "/api/dashboard") return jsonResp(computeDashboard(db, member.id, scope, month));
@@ -2325,6 +2648,7 @@ html, body {
       const aid = Number(path.split("/").pop());
       const a = db.assets.find((x) => x.id === aid);
       if (!a) return jsonResp({ error: "不存在" }, 404);
+      if (a.member_id !== member.id && member.role !== "admin") return jsonResp({ error: "无权修改其他成员资产" }, 403);
       Object.assign(a, { name: body.name ?? a.name, institution: body.institution ?? a.institution, amount: Number(body.amount ?? a.amount), expected_yield: Number(body.expected_yield ?? a.expected_yield), visibility: body.visibility ?? a.visibility, note: body.note ?? a.note, updated_at: nowIso() });
       addAudit(db, member.username, "update_asset", `更新资产「${a.name}」为 ¥${a.amount.toLocaleString()}`);
       saveDB();
@@ -2332,6 +2656,8 @@ html, body {
     }
     if (path.startsWith("/api/assets/") && method === "DELETE") {
       const aid = Number(path.split("/").pop());
+      const a = db.assets.find((x) => x.id === aid);
+      if (a && a.member_id !== member.id && member.role !== "admin") return jsonResp({ error: "无权删除其他成员资产" }, 403);
       db.assets = db.assets.filter((x) => x.id !== aid);
       saveDB();
       return jsonResp({ ok: true });
@@ -2353,6 +2679,8 @@ html, body {
     }
     if (path.startsWith("/api/transactions/") && method === "DELETE") {
       const tid = Number(path.split("/").pop());
+      const t = db.transactions.find((x) => x.id === tid);
+      if (t && t.member_id !== member.id && member.role !== "admin") return jsonResp({ error: "无权删除其他成员流水" }, 403);
       db.transactions = db.transactions.filter((x) => x.id !== tid);
       saveDB();
       return jsonResp({ ok: true });
@@ -2376,17 +2704,33 @@ html, body {
       try {
         const res = await parseBillClient(u8, body.filename || "bill.csv", mid);
         const existingHashes = new Set(db.transactions.map((t) => t.dedup_hash).filter(Boolean));
-        let imported = 0, dups = 0;
+        let imported = 0, dups = 0, impExp = 0, impInc = 0, impEss = 0, impDisc = 0;
+        const catTotals = {};
         for (const tx of res.parsed) {
           if (existingHashes.has(tx.dedup_hash)) { dups++; continue; }
           existingHashes.add(tx.dedup_hash);
           db.transactions.push({ id: db.seq.tx++, member_id: mid, ...tx, visibility: body.visibility === "private" ? "private" : "shared", created_at: nowIso() });
           imported++;
+          const amt = Number(tx.amount || 0);
+          if (tx.direction === "收入") impInc += amt;
+          else if (tx.direction === "支出") {
+            impExp += amt;
+            catTotals[tx.category] = (catTotals[tx.category] || 0) + amt;
+            if (tx.is_essential) impEss += amt; else impDisc += amt;
+          }
         }
+        const topCats = Object.entries(catTotals).sort((a, b) => b[1] - a[1]).slice(0, 5).map(([category, amount]) => ({ category, amount: Math.round(amount * 100) / 100 }));
+        const analysis = {
+          imported_expense: Math.round(impExp * 100) / 100,
+          imported_income: Math.round(impInc * 100) / 100,
+          essential_expense: Math.round(impEss * 100) / 100,
+          discretionary_expense: Math.round(impDisc * 100) / 100,
+          top_categories: topCats,
+        };
         db.bill_imports.unshift({ id: db.seq.bill++, member_id: mid, filename: body.filename, source: res.source, detected_by: "手机/本地直选", parsed_count: res.parsed.length, imported_count: imported, duplicate_skipped: dups, internal_skipped: res.internalSkipped, created_at: nowIso() });
         addAudit(db, member.username, "import_bill", `导入账单「${body.filename}」[${res.source.toUpperCase()}]：新增 ${imported} 笔，去重 ${dups} 笔，滤除互转 ${res.internalSkipped} 笔`);
         saveDB();
-        return jsonResp({ ok: true, source: res.source, imported_count: imported, duplicate_skipped: dups, internal_skipped: res.internalSkipped }, 201);
+        return jsonResp({ ok: true, source: res.source, imported_count: imported, duplicate_skipped: dups, internal_skipped: res.internalSkipped, analysis }, 201);
       } catch (e) {
         return jsonResp({ error: e.message }, 400);
       }
@@ -2642,41 +2986,45 @@ html, body {
     $("tx-date").value = new Date().toISOString().slice(0, 10);
     const me = await api("/api/auth/me");
     if (!me.authenticated) {
-      showLoginView(me.available_accounts || [], Boolean(me.hide_accounts));
+      showAuthView(me);
     } else {
       STATE.member = me.member;
       await enterApp();
     }
   }
 
-  function showLoginView(accounts, hideAccounts = false) {
+  function showAuthView(meInfo) {
     $("app-shell").classList.add("hidden");
     $("login-view").classList.remove("hidden");
-    const pickerWrap = document.querySelector(".member-picker-wrap");
-    const hintBox = document.querySelector(".login-hint");
-    if (pickerWrap) pickerWrap.classList.toggle("hidden", hideAccounts || accounts.length <= 1);
-    if (hintBox) hintBox.classList.toggle("hidden", hideAccounts);
+    const spaceInit = Boolean(meInfo && meInfo.space_initialized);
+    $("auth-space-title").textContent = (meInfo && meInfo.family_name) || "灯塔 · Beacon";
+    $("auth-space-sub").textContent = spaceInit ? "输入账号密码登录，或凭唯一口令申请加入" : "首次开启 · 设定唯一口令锁定家庭空间";
+    $("auth-setup-panel").classList.toggle("hidden", spaceInit);
+    $("auth-existing-panel").classList.toggle("hidden", !spaceInit);
+    $("setup-error").classList.add("hidden");
+    $("login-error").classList.add("hidden");
+    $("reg-feedback").className = "hidden";
 
-    const pills = $("login-member-pills");
-    pills.innerHTML = accounts
-      .map((a, i) => `<button type="button" class="member-pill ${i === 0 ? "active" : ""}" data-user="${esc(a.username)}"><span class="avatar-dot" style="background:${esc(a.avatar_color)}"></span>${esc(a.display_name)}</button>`)
-      .join("");
-    pills.querySelectorAll(".member-pill").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        pills.querySelectorAll(".member-pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        $("login-username").value = btn.dataset.user;
-      });
-    });
-
-    const rem = getRemembered();
-    if (rem && rem.username) {
-      $("login-username").value = rem.username;
-      $("login-password").value = rem.password || "";
-      $("login-remember").checked = true;
-    } else if (!hideAccounts && accounts.length > 0 && !$("login-username").value) {
-      $("login-username").value = accounts[0].username;
+    if (spaceInit) {
+      switchAuthMode("login");
+      const rem = getRemembered();
+      if (rem && rem.username) {
+        $("login-username").value = rem.username;
+        $("login-password").value = rem.password || "";
+        $("login-remember").checked = true;
+      } else {
+        $("login-username").value = "";
+        $("login-password").value = "";
+      }
     }
+  }
+
+  function switchAuthMode(mode) {
+    document.querySelectorAll("#auth-seg-bar .seg-btn").forEach((b) => b.classList.toggle("active", b.dataset.authMode === mode));
+    $("auth-pane-login").classList.toggle("hidden", mode !== "login");
+    $("auth-pane-register").classList.toggle("hidden", mode !== "register");
+    $("login-error").classList.add("hidden");
+    $("reg-feedback").className = "hidden";
   }
 
   async function enterApp() {
@@ -2691,6 +3039,7 @@ html, body {
 
   function renderCurrentUser() {
     const m = STATE.member;
+    const isAdmin = m.role === "admin";
     const initial = (m.display_name || m.username || "我").slice(0, 1);
     $("current-user-chip").innerHTML = `
       <span class="avatar-dot" style="background:${esc(m.avatar_color)};width:10px;height:10px"></span>
@@ -2698,26 +3047,41 @@ html, body {
     $("profile-avatar").textContent = initial;
     $("profile-avatar").style.background = m.avatar_color || "#241F1C";
     $("profile-dname").textContent = m.display_name;
-    $("profile-uname").textContent = `@${m.username} · ${m.relation || "本人"}${m.role === "admin" ? " · 管理员" : ""}`;
-    $("btn-open-add-member").classList.toggle("hidden", m.role !== "admin");
-    $("default-pw-banner").classList.toggle("hidden", !m.using_default_password);
+    $("profile-uname").textContent = `@${m.username} · ${m.relation || "本人"} · ${isAdmin ? "空间主理人" : "家庭成员"}`;
+    $("btn-open-add-member").classList.toggle("hidden", !isAdmin);
+    $("passphrase-admin-card").classList.toggle("hidden", !isAdmin);
+    if (!isAdmin) {
+      $("pending-join-banner").classList.add("hidden");
+      $("pending-members-card").classList.add("hidden");
+    }
   }
 
   async function loadMembers() {
     const res = await api("/api/members");
     STATE.members = res.members || [];
-    const scopeSel = $("scope-select");
-    scopeSel.classList.toggle("hidden", STATE.members.length <= 1);
-    scopeSel.innerHTML = `<option value="family">全部汇总</option>` + STATE.members.map((m) => `<option value="${m.id}">${esc(m.display_name)}</option>`).join("");
-    scopeSel.value = STATE.scope;
+    const activeMembers = STATE.members.filter((m) => (m.status || "active") === "active");
+    const pendingMembers = STATE.members.filter((m) => m.status === "pending");
 
-    const memberOpts = STATE.members
+    const scopeSel = $("scope-select");
+    scopeSel.classList.toggle("hidden", activeMembers.length <= 1);
+    scopeSel.innerHTML = `<option value="family">全部汇总</option>` + activeMembers.map((m) => `<option value="${m.id}">${esc(m.display_name)}</option>`).join("");
+    scopeSel.value = activeMembers.some((m) => String(m.id) === String(STATE.scope)) ? STATE.scope : "family";
+
+    const memberOpts = activeMembers
       .filter((m) => STATE.member.role === "admin" || m.id === STATE.member.id)
       .map((m) => `<option value="${m.id}" ${m.id === STATE.member.id ? "selected" : ""}>${esc(m.display_name)}</option>`)
       .join("");
     $("tx-member").innerHTML = memberOpts;
     $("asset-member").innerHTML = memberOpts;
-    renderMembersList();
+
+    const isAdmin = STATE.member.role === "admin";
+    const showPending = isAdmin && pendingMembers.length > 0;
+    $("pending-join-banner").classList.toggle("hidden", !showPending);
+    $("pending-members-card").classList.toggle("hidden", !showPending);
+    if (showPending) {
+      $("pending-join-text").textContent = `有 ${pendingMembers.length} 位成员通过家庭口令申请加入，等待主理人审批`;
+    }
+    renderMembersList(activeMembers, pendingMembers);
   }
 
   async function refreshWorkspaceData() {
@@ -2981,6 +3345,23 @@ html, body {
     });
   }
 
+  function renderBillAnalysis(res, filename) {
+    const box = $("bill-analysis-card");
+    if (!box || !res) return;
+    const a = res.analysis || {};
+    const cats = (a.top_categories || []).map((c) => `<span class="pill pill-gray">${esc(c.category)} ${fmtRMB(c.amount)}</span>`).join("");
+    const essPct = a.imported_expense > 0 ? ((a.essential_expense / a.imported_expense) * 100).toFixed(0) : "0";
+    box.innerHTML = `
+      <div class="analysis-brief-head">
+        <span>自动归类完成 · ${esc((res.source || "").toUpperCase())} (${esc(filename || "")})</span>
+        <span class="pill pill-green">图表已同步更新</span>
+      </div>
+      <div>新增入账 <strong>${res.imported_count}</strong> 笔 · 跳过重复 <strong>${res.duplicate_skipped}</strong> 笔 · 过滤内部互转 <strong>${res.internal_skipped}</strong> 笔</div>
+      ${a.imported_expense > 0 ? `<div>本次归类支出 <strong>${fmtRMB(a.imported_expense, 2)}</strong>（刚性 ${essPct}% · 弹性 ${100 - Number(essPct)}%），以下分类图与首页桑基图已实时更新：</div>` : ""}
+      ${cats ? `<div class="analysis-chips">${cats}</div>` : ""}`;
+    box.classList.remove("hidden");
+  }
+
   async function handleBillFileUpload(file) {
     if (!file) return;
     try {
@@ -2992,6 +3373,7 @@ html, body {
         method: "POST",
         body: JSON.stringify({ filename: file.name, content_base64: btoa(bin), member_id: STATE.member.id, visibility: "shared" }),
       });
+      renderBillAnalysis(res, file.name);
       toast(`已导入 ${res.imported_count} 笔（去重 ${res.duplicate_skipped}），图表已刷新`);
       await refreshWorkspaceData();
     } catch (err) {
@@ -3269,14 +3651,52 @@ html, body {
   }
 
   // ---------------- TAB 6: PROFILE, MEMBERS & AUDIT ----------------
-  function renderMembersList() {
-    $("members-list").innerHTML = STATE.members.map((m) => {
+  function renderMembersList(activeList, pendingList) {
+    const active = activeList || STATE.members.filter((m) => (m.status || "active") === "active");
+    const pending = pendingList || STATE.members.filter((m) => m.status === "pending");
+
+    if (STATE.member.role === "admin") {
+      $("pending-members-list").innerHTML = pending.map((m) => `
+        <div class="list-row">
+          <div class="list-row-main">
+            <div class="list-row-title"><span class="avatar-dot" style="background:${esc(m.avatar_color)}"></span>${esc(m.display_name)} <span class="muted-sm">@${esc(m.username)}</span></div>
+            <div class="list-row-sub">${esc(m.relation)} · 通过家庭口令申请加入</div>
+          </div>
+          <div class="list-row-ops">
+            <button class="btn-approve-xs" data-approve-member="${m.id}">同意加入</button>
+            <button class="btn-danger-xs" data-reject-member="${m.id}">拒绝</button>
+          </div>
+        </div>`).join("");
+
+      document.querySelectorAll("[data-approve-member]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await api(`/api/members/${btn.dataset.approveMember}/approve`, { method: "POST" });
+            toast("已同意该成员加入家庭空间");
+            await loadMembers();
+            refreshWorkspaceData();
+          } catch (err) { toast(err.message); }
+        });
+      });
+      document.querySelectorAll("[data-reject-member]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          try {
+            await api(`/api/members/${btn.dataset.rejectMember}/reject`, { method: "POST" });
+            toast("已拒绝该加入申请");
+            await loadMembers();
+            refreshWorkspaceData();
+          } catch (err) { toast(err.message); }
+        });
+      });
+    }
+
+    $("members-list").innerHTML = active.map((m) => {
       const canEdit = m.id === STATE.member.id || STATE.member.role === "admin";
       const canDel = STATE.member.role === "admin" && m.id !== STATE.member.id;
       return `<div class="list-row">
         <div class="list-row-main">
           <div class="list-row-title"><span class="avatar-dot" style="background:${esc(m.avatar_color)}"></span>${esc(m.display_name)} <span class="muted-sm">@${esc(m.username)}</span></div>
-          <div class="list-row-sub">${esc(m.relation)} · ${m.role === "admin" ? "管理员" : "成员"}</div>
+          <div class="list-row-sub">${esc(m.relation)} · ${m.role === "admin" ? "主理人" : "成员"}</div>
         </div>
         <div class="list-row-ops">
           ${canEdit ? `<button class="btn-edit-xs" data-edit-member="${m.id}">编辑</button>` : ""}
@@ -3293,22 +3713,24 @@ html, body {
     });
     document.querySelectorAll("[data-del-member]").forEach((btn) => {
       btn.addEventListener("click", async () => {
-        await api(`/api/members/${btn.dataset.delMember}`, { method: "DELETE" });
-        toast("已移除成员");
-        await loadMembers();
-        refreshWorkspaceData();
+        try {
+          await api(`/api/members/${btn.dataset.delMember}`, { method: "DELETE" });
+          toast("已移除成员");
+          await loadMembers();
+          refreshWorkspaceData();
+        } catch (err) { toast(err.message); }
       });
     });
   }
 
   function openProfileModal(m) {
-    $("modal-profile-title").textContent = m.id === STATE.member.id ? "修改我的账号与空间名" : `编辑成员：${m.display_name}`;
+    $("modal-profile-title").textContent = m.id === STATE.member.id ? "修改我的账号与资料" : `编辑成员：${m.display_name}`;
     $("prof-id").value = m.id;
     $("prof-username").value = m.username;
     $("prof-display").value = m.display_name;
     $("prof-relation").value = m.relation || "本人";
     $("prof-space").value = (STATE.dashboard && STATE.dashboard.plan_config.family_name) || "灯塔 · Beacon";
-    $("prof-space").parentElement.classList.toggle("hidden", m.id !== STATE.member.id);
+    $("prof-space").parentElement.classList.toggle("hidden", !(m.id === STATE.member.id && STATE.member.role === "admin"));
     $("prof-error").classList.add("hidden");
     $("modal-profile").classList.remove("hidden");
   }
@@ -3368,11 +3790,77 @@ html, body {
       });
     });
 
-    // Login
+    // Auth Segmented Switcher (Login | Passphrase Join Request)
+    document.querySelectorAll("#auth-seg-bar .seg-btn").forEach((btn) => {
+      btn.addEventListener("click", () => switchAuthMode(btn.dataset.authMode));
+    });
+
+    // First-run Space Setup (Strictly ONE unique family passphrase + Admin account)
+    $("setup-space-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      $("setup-error").classList.add("hidden");
+      const pw = $("setup-password").value;
+      const pw2 = $("setup-password2").value;
+      if (pw !== pw2) {
+        $("setup-error").textContent = "两次输入的登录密码不一致";
+        $("setup-error").classList.remove("hidden");
+        return;
+      }
+      const uname = $("setup-username").value.trim().toLowerCase();
+      try {
+        const res = await api("/api/auth/setup-space", {
+          method: "POST",
+          body: JSON.stringify({
+            family_name: $("setup-space-name").value.trim(),
+            family_passphrase: $("setup-passphrase").value.trim(),
+            username: uname,
+            display_name: $("setup-display").value.trim(),
+            relation: "本人",
+            password: pw,
+            include_demo_data: $("setup-demo-data").checked,
+          }),
+        });
+        saveRemembered(uname, pw, $("setup-remember").checked);
+        STATE.member = res.member;
+        toast(`空间已锁定，欢迎主理人 ${STATE.member.display_name}`);
+        await enterApp();
+      } catch (err) {
+        $("setup-error").textContent = err.message;
+        $("setup-error").classList.remove("hidden");
+      }
+    });
+
+    // Passphrase Join Request (Requires Single Passphrase + Admin Approval)
+    $("register-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fb = $("reg-feedback");
+      fb.className = "hidden";
+      try {
+        const res = await api("/api/auth/register", {
+          method: "POST",
+          body: JSON.stringify({
+            family_passphrase: $("reg-passphrase").value.trim(),
+            username: $("reg-username").value.trim().toLowerCase(),
+            display_name: $("reg-display").value.trim(),
+            relation: $("reg-relation").value.trim(),
+            password: $("reg-password").value,
+          }),
+        });
+        $("register-form").reset();
+        fb.className = "inline-success";
+        fb.textContent = res.message || "加入申请已提交，等待主理人同意后即可登录。";
+        toast("加入申请已提交，待主理人审批");
+      } catch (err) {
+        fb.className = "inline-error";
+        fb.textContent = err.message;
+      }
+    });
+
+    // Login (Username + Password only; no family passphrase needed at login)
     $("login-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       $("login-error").classList.add("hidden");
-      const uname = $("login-username").value.trim();
+      const uname = $("login-username").value.trim().toLowerCase();
       const pw = $("login-password").value;
       try {
         const res = await api("/api/auth/login", { method: "POST", body: JSON.stringify({ username: uname, password: pw }) });
@@ -3391,13 +3879,13 @@ html, body {
       await api("/api/auth/logout", { method: "POST" });
       STATE.member = null;
       const me = await api("/api/auth/me");
-      showLoginView(me.available_accounts || [], Boolean(me.hide_accounts));
+      showAuthView(me);
       toast("已退出登录");
     };
     $("btn-logout").addEventListener("click", doLogout);
     $("btn-logout-mobile").addEventListener("click", doLogout);
 
-    // Profile Edit (Username / Display Name / Space Name)
+    // Profile Edit (Username / Display Name / Space Name for Admin)
     $("btn-open-edit-profile").addEventListener("click", () => openProfileModal(STATE.member));
     $("form-profile").addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -3414,8 +3902,10 @@ html, body {
           STATE.member.relation = newR;
           const rem = getRemembered();
           if (rem) saveRemembered(newU, rem.password, true);
-          const spaceName = $("prof-space").value.trim();
-          if (spaceName) await api("/api/settings", { method: "PUT", body: JSON.stringify({ family_name: spaceName }) });
+          if (STATE.member.role === "admin") {
+            const spaceName = $("prof-space").value.trim();
+            if (spaceName) await api("/api/settings", { method: "PUT", body: JSON.stringify({ family_name: spaceName }) });
+          }
           renderCurrentUser();
         }
         $("modal-profile").classList.add("hidden");
@@ -3428,23 +3918,50 @@ html, body {
       }
     });
 
-    // Change Password (with unmistakable inline green/red feedback!)
+    // Change Password (with confirm check + unmistakable inline green/red feedback!)
     $("change-pw-form").addEventListener("submit", async (e) => {
       e.preventDefault();
       const fb = $("pw-feedback");
       fb.className = "hidden";
       const oldPw = $("old-pw").value;
       const newPw = $("new-pw").value;
+      const newPw2 = $("new-pw2").value;
+      if (newPw !== newPw2) {
+        fb.className = "inline-error";
+        fb.textContent = "两次输入的新密码不一致";
+        return;
+      }
       try {
         await api("/api/auth/change-password", { method: "POST", body: JSON.stringify({ old_password: oldPw, new_password: newPw }) });
         $("change-pw-form").reset();
-        STATE.member.using_default_password = false;
         const rem = getRemembered();
         if (rem && rem.username === STATE.member.username) saveRemembered(STATE.member.username, newPw, true);
         renderCurrentUser();
         fb.className = "inline-success";
         fb.textContent = "密码已修改生效！已同步更新本机记住的密码，下次登录请用新密码。";
         toast("密码修改成功");
+        refreshWorkspaceData();
+      } catch (err) {
+        fb.className = "inline-error";
+        fb.textContent = err.message;
+        toast(err.message);
+      }
+    });
+
+    // Rotate Single Unique Family Passphrase (Admin Only)
+    $("rotate-pp-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const fb = $("pp-feedback");
+      fb.className = "hidden";
+      try {
+        await api("/api/auth/family-passphrase", {
+          method: "POST",
+          body: JSON.stringify({ current_password: $("pp-admin-pw").value, new_passphrase: $("pp-new-code").value.trim() }),
+        });
+        $("rotate-pp-form").reset();
+        fb.className = "inline-success";
+        fb.textContent = "空间唯一家庭口令已更换！旧口令已立即失效，全局始终仅存 1 个口令。";
+        toast("唯一家庭口令已更换");
         refreshWorkspaceData();
       } catch (err) {
         fb.className = "inline-error";
@@ -3543,6 +4060,7 @@ html, body {
       try {
         const res = await api("/api/bills/upload", { method: "POST", body: JSON.stringify({ filename: "文本识别账单.csv", content_base64: btoa(bin), member_id: STATE.member.id, visibility: "shared" }) });
         $("bill-paste-text").value = ""; $("bill-paste-box").classList.add("hidden");
+        renderBillAnalysis(res, "文本识别账单.csv");
         toast(`成功识别 ${res.imported_count} 笔，图表已自动更新`);
         await refreshWorkspaceData();
       } catch (err) { toast(err.message); }

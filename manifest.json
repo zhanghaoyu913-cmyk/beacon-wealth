@@ -20,5 +20,18 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
-  ]
+  ],
+  "share_target": {
+    "action": "./",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "files": [
+        {
+          "name": "bill",
+          "accept": ["text/csv", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ".csv", ".xlsx"]
+        }
+      ]
+    }
+  }
 }
